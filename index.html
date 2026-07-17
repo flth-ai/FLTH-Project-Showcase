@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">FLTH — From Learning To Hiring</title>
+<link id="iconv" rel="shortcut icon" href="1.png " type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+
+<!-- progress bar -->
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- dot nav -->
+<nav class="dot-nav" id="dotNav" data-i18n-aria="ui.dotNavAria" aria-label="التنقل بين الشرائح"></nav>
+
+<!-- top bar -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="brand-mark">FL<span class="th">TH</span></span>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-controls">
+      <button class="ctrl-btn" id="langToggle" type="button" data-i18n-aria="ui.langToggleAria" aria-label="Switch language">
+        <span id="langToggleLabel">EN</span>
+      </button>
+      <button class="ctrl-btn ctrl-theme" id="themeToggle" type="button" data-i18n-aria="ui.themeToggleAria" aria-label="Switch theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+    <div class="topbar-slide-count"><span id="curSlide">01</span><span class="sep">/</span><span id="totSlide">17</span></div>
+  </div>
+</header>
+
+<button class="scroll-hint" id="scrollHint" data-i18n-aria="ui.scrollHintAria" aria-label="التالي">
+  <span data-i18n="ui.scrollHint">اسحب للأسفل</span>
+  <svg width="14" height="20" viewBox="0 0 14 20"><path d="M7 0v18M1 12l6 6 6-6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<main id="deck">
+
+  <!-- ================= SLIDE 1 — COVER ================= -->
+  <section class="slide cover" id="s1" data-title="الغلاف" data-title-en="Cover">
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <div class="eyebrow reveal" data-r="1" data-i18n="cover.eyebrow">Graduation Project · 2026 – 2027</div>
+      <img id="LogoV1" src="1.png" alt="FLTH Logo" class="cover-logo reveal" data-r="2">
+      <p class="cover-tagline reveal" data-r="3" data-i18n="cover.tagline">From <em>Learning</em> To <em>Hiring</em></p>
+      <p class="cover-desc reveal" data-r="4" data-i18n="cover.desc">منصّة توظيف مبنيّة على الذكاء الاصطناعي، بتحوّل رحلة التوظيف من مجرد سيرة ذاتية إلى مهارة مُثبَتة.</p>
+
+      <div class="cover-meta reveal" data-r="5">
+        <div class="meta-col">
+          <span class="meta-label" data-i18n="cover.metaFacultyLabel">الكلية</span>
+          <span class="meta-val" data-i18n="cover.metaFacultyVal">كلية الحاسبات والمعلومات — جامعة النهضة</span>
+        </div>
+        <div class="meta-col">
+          <span class="meta-label" data-i18n="cover.metaDeptLabel">القسم</span>
+          <span class="meta-val" data-i18n="cover.metaDeptVal">علوم الحاسب</span>
+        </div>
+        <div class="meta-col">
+          <span class="meta-label" data-i18n="cover.metaVerLabel">النسخة</span>
+          <span class="meta-val">Version 1.0</span>
+        </div>
+      </div>
+
+      <div class="cover-team reveal" data-r="6">
+        <span class="team-chip">Full-Stack Developer<br>ENG: Haitham Mohamed</span>
+        <span class="team-chip">Frontend Developer<br>ENG: Amany Magdy </span>
+        <span class="team-chip">Data Analyst & AI Automation <br>ENG: Shrouk Mohamed </span>
+        <span class="team-chip">UI/UX Designer<br>ENG:Doaa Ahmed </span>
+        <span class="team-chip">Offensive Security Specialist<br>ENG:Hossam & Mina </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 2 — INTRO ================= -->
+  <section class="slide" id="s2" data-title="مقدمة" data-title-en="Introduction">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="intro.tag">01 · المقدمة</span>
+        <h2 data-i18n="intro.h2">إيه هي <span class="grad">FLTH؟</span></h2>
+      </div>
+      <div class="intro-layout">
+        <p class="lead reveal" data-i18n="intro.lead">
+          FLTH مش مجرد موقع وظائف تاني. هي منصّة بترافق الطالب من لحظة ما يكتشف نقاط ضعفه،
+          لحد ما يوصل لوظيفة، مرورًا بالتعلّم والتطبيق العملي والتقييم الفني الموثّق.
+          بنحوّل التوظيف من "اقرا السيرة الذاتية" إلى "شوف المهارة الحقيقية".
+        </p>
+
+        <div class="vm-cards">
+          <div class="vm-card reveal">
+            <span class="vm-icon">◈</span>
+            <h3 data-i18n="intro.visionTitle">الرؤية</h3>
+            <p data-i18n="intro.visionText">نكون المنصّة الرائدة اللي بتربط التعليم والمهارة العملية والتوظيف في منظومة ذكية واحدة.</p>
+          </div>
+          <div class="vm-card reveal">
+            <span class="vm-icon">◇</span>
+            <h3 data-i18n="intro.missionTitle">الرسالة</h3>
+            <p data-i18n="intro.missionText">تمكين الطلاب بمسارات تعلّم مخصّصة وتقييمات موثوقة، وتمكين الشركات من التوظيف بناءً على المهارة الحقيقية.</p>
+          </div>
+        </div>
+
+        <div class="split-problem reveal">
+          <div class="sp-col sp-student">
+            <h4 data-i18n="intro.studentTitle">مشاكل الطالب</h4>
+            <ul>
+              <li data-i18n="intro.s1">مش عارف الشركات محتاجة إيه بالظبط</li>
+              <li data-i18n="intro.s2">بيقدّم لمئات الوظائف بمعدل قبول ضعيف</li>
+              <li data-i18n="intro.s3">سيرته الذاتية بترفض قبل ما يثبت قدرته</li>
+              <li data-i18n="intro.s4">محتاج خبرة عملية بيصعب يوصلها</li>
+            </ul>
+          </div>
+          <div class="sp-col sp-company">
+            <h4 data-i18n="intro.companyTitle">مشاكل الشركة</h4>
+            <ul>
+              <li data-i18n="intro.c1">آلاف السير الذاتية على كل وظيفة</li>
+              <li data-i18n="intro.c2">فرز المتقدّمين بياخد وقت كبير</li>
+              <li data-i18n="intro.c3">سيرة ذاتية قوية مش دايمًا بتعكس مهارة حقيقية</li>
+              <li data-i18n="intro.c4">المقابلات الفنية بتستهلك موارد كتير</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 3 — PROBLEM ================= -->
+  <section class="slide" id="s3" data-title="المشكلة" data-title-en="The Problem">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="problem.tag">02 · المشكلة</span>
+        <h2 data-i18n="problem.h2">عملية التوظيف <span class="grad">مكسورة</span></h2>
+      </div>
+
+      <div class="problem-layout">
+        <div class="broken-flow reveal">
+          <div class="bf-node" data-i18n="problem.f1">طالب</div>
+          <div class="bf-arrow">↓</div>
+          <div class="bf-node" data-i18n="problem.f2">إنشاء CV</div>
+          <div class="bf-arrow">↓</div>
+          <div class="bf-node" data-i18n="problem.f3">تقديم لـ 100 وظيفة</div>
+          <div class="bf-arrow">↓</div>
+          <div class="bf-node" data-i18n="problem.f4">مراجعة الـ HR</div>
+          <div class="bf-arrow">↓</div>
+          <div class="bf-node bf-reject" data-i18n="problem.f5">رفض</div>
+        </div>
+
+        <div class="problem-right">
+          <div class="chip-list reveal">
+            <span class="chip-x" data-i18n="problem.x1">✕ لا يوجد إثبات مهارة حقيقي</span>
+            <span class="chip-x" data-i18n="problem.x2">✕ لا يوجد مسار تعلّم مخصّص</span>
+            <span class="chip-x" data-i18n="problem.x3">✕ الـ HR بيضيّع ساعات في مراجعة السير</span>
+            <span class="chip-x" data-i18n="problem.x4">✕ الطالب مش عارف الناقص عنده إيه</span>
+            <span class="chip-x" data-i18n="problem.x5">✕ الشركات بتكتشف المستوى في المقابلة بس</span>
+          </div>
+
+          <div class="story-card reveal">
+            <span class="story-label" data-i18n="problem.storyLabel">مثال واقعي</span>
+            <p data-i18n="problem.storyText">أحمد اتخرج، اتعلّم ASP.NET وSQL، وقدّم لـ 150 وظيفة. اتُرفض في أغلبها — مش لأنه ضعيف،
+            لكن لأن سيرته الذاتية ما قدرتش تثبت قدرته الحقيقية، ومحدش دّاله على الناقص عنده.
+            أحمد محصلش فرصة يثبت اللي هو فاهمه فعلًا.</p>
+          </div>
+
+          <div class="core-problem reveal" data-i18n="problem.core">
+            المشكلة الجوهرية: قرارات التوظيف بتُبنى على <strong>سيرة ذاتية</strong> مش على <strong>مهارة موثّقة</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 4 — SOLUTION / PIPELINE ================= -->
+  <section class="slide" id="s4" data-title="الحل" data-title-en="The Solution">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="solution.tag">03 · الحل</span>
+        <h2 data-i18n="solution.h2">بدل ما نسأل "إيه المكتوب في الـ CV؟"<br><span class="grad">FLTH بتسأل "إنت قادر تعمل إيه؟"</span></h2>
+      </div>
+
+      <div class="pipeline-wrap reveal">
+        <svg id="pipelineSvg" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet">
+          <path id="pipelinePath" d="M40,95 C160,20 260,170 380,95 C500,20 600,170 720,95 C840,20 940,170 1060,95 C1100,80 1140,90 1160,95" />
+        </svg>
+        <div class="pipeline-nodes" id="pipelineNodes"></div>
+      </div>
+
+      <p class="pipeline-caption reveal" data-i18n="solution.caption">التعلّم يقود لتحليل ذكاء اصطناعي، يقود لاكتشاف الفجوة، يقود لخارطة طريق، يقود لمشاريع وتقييم فني موثّق، يقود لبورتفوليو، وأخيرًا للتوظيف.</p>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 5 — TARGET USERS ================= -->
+  <section class="slide" id="s5" data-title="المستخدمون" data-title-en="Target Users">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="users.tag">04 · المستخدمون</span>
+        <h2 data-i18n="users.h2">مين هيستخدم <span class="grad">FLTH؟</span></h2>
+      </div>
+
+      <div class="users-grid">
+        <div class="user-card reveal">
+          <span class="user-icon">🎓</span>
+          <h3 data-i18n="users.t1">طلاب وخريجون</h3>
+          <p data-i18n="users.d1">يرفعوا الـ CV، يكتشفوا مهاراتهم الناقصة، يتعلّموا بخارطة طريق مخصّصة، يعدّوا تقييمات فنية، ويبنوا بورتفوليو حقيقي.</p>
+          <span class="user-goal" data-i18n="users.g1">الهدف: يبقى جاهز للسوق</span>
+        </div>
+        <div class="user-card reveal">
+          <span class="user-icon">🏢</span>
+          <h3 data-i18n="users.t2">شركات</h3>
+          <p data-i18n="users.d2">تنشر وظائف، تبني تقييمات فنية مخصّصة، تراجع درجات موثّقة، تقارن المتقدّمين، وتجدول المقابلات.</p>
+          <span class="user-goal" data-i18n="users.g2">الهدف: توظيف أسرع وأدق</span>
+        </div>
+        <div class="user-card reveal">
+          <span class="user-icon">🏛️</span>
+          <h3 data-i18n="users.t3">جامعات</h3>
+          <p data-i18n="users.d3">تتابع تطوّر الطلاب الفني، تقيس جاهزيتهم لسوق العمل، وتحسّن ربط المنهج باحتياجات السوق.</p>
+          <span class="user-goal" data-i18n="users.g3">الهدف: رفع نسبة توظيف الخريجين</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 6 — WHY DIFFERENT ================= -->
+  <section class="slide" id="s6" data-title="التميّز" data-title-en="Differentiation">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="diff.tag">05 · التميّز</span>
+        <h2 data-i18n="diff.h2">ليه <span class="grad">FLTH</span> مختلفة؟</h2>
+      </div>
+
+      <div class="compare-table reveal">
+        <div class="ct-row ct-head">
+          <span data-i18n="diff.hPlatform">المنصّة</span><span data-i18n="diff.hLearning">تعلّم</span><span data-i18n="diff.hAI">تحليل AI</span><span data-i18n="diff.hProjects">مشاريع</span><span data-i18n="diff.hExam">امتحان فني</span><span data-i18n="diff.hHiring">توظيف</span>
+        </div>
+        <div class="ct-row"><span>LinkedIn</span><span class="no">✕</span><span class="no">✕</span><span class="no">✕</span><span class="no">✕</span><span class="yes">✓</span></div>
+        <div class="ct-row"><span>Wuzzuf</span><span class="no">✕</span><span class="no">✕</span><span class="no">✕</span><span class="no">✕</span><span class="yes">✓</span></div>
+        <div class="ct-row"><span>Coursera</span><span class="yes">✓</span><span class="no">✕</span><span class="mid" data-i18n="diff.partial">جزئي</span><span class="no">✕</span><span class="no">✕</span></div>
+        <div class="ct-row"><span>HackerRank</span><span class="mid" data-i18n="diff.partial">جزئي</span><span class="no">✕</span><span class="mid" data-i18n="diff.codeOnly">كود فقط</span><span class="yes">✓</span><span class="mid" data-i18n="diff.partial">جزئي</span></div>
+        <div class="ct-row ct-flth"><span>FLTH</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span><span class="yes">✓</span></div>
+      </div>
+
+      <div class="usp-strip">
+        <div class="usp-item reveal"><span data-i18n="diff.u1">منصّة واحدة</span></div>
+        <div class="usp-item reveal"><span data-i18n="diff.u2">مدرّب ذكاء اصطناعي</span></div>
+        <div class="usp-item reveal"><span data-i18n="diff.u3">مهارات موثّقة</span></div>
+        <div class="usp-item reveal"><span data-i18n="diff.u4">خارطة طريق مسار مهني</span></div>
+        <div class="usp-item reveal"><span data-i18n="diff.u5">مشاريع عملية</span></div>
+        <div class="usp-item reveal"><span data-i18n="diff.u6">توظيف قائم على المهارة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 7 — FEATURES (TABS) ================= -->
+  <section class="slide" id="s7" data-title="المزايا" data-title-en="Features">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="feat.tag">06 · المزايا الأساسية</span>
+        <h2 data-i18n="feat.h2">مزايا <span class="grad">النظام</span></h2>
+      </div>
+
+      <div class="feature-tabs reveal">
+        <div class="ft-buttons" id="ftButtons">
+          <button class="ft-btn active" data-target="ft-student" data-i18n="feat.tabStudent">للطالب</button>
+          <button class="ft-btn" data-target="ft-company" data-i18n="feat.tabCompany">للشركة</button>
+          <button class="ft-btn" data-target="ft-admin" data-i18n="feat.tabAdmin">للأدمن</button>
+        </div>
+        <div class="ft-panels">
+          <ul class="ft-panel active" id="ft-student">
+            <li data-i18n="feat.st1">محلّل CV بالذكاء الاصطناعي</li>
+            <li data-i18n="feat.st2">اكتشاف فجوة المهارات</li>
+            <li data-i18n="feat.st3">خارطة تعلّم مخصّصة</li>
+            <li data-i18n="feat.st4">مصادر تعلّم موصى بها</li>
+            <li data-i18n="feat.st5">امتحانات فنية وتحديات برمجية</li>
+            <li data-i18n="feat.st6">بناء بورتفوليو</li>
+            <li data-i18n="feat.st7">التقديم للوظائف</li>
+            <li data-i18n="feat.st8">مدرّب مسار مهني بالذكاء الاصطناعي</li>
+          </ul>
+          <ul class="ft-panel" id="ft-company">
+            <li data-i18n="feat.co1">لوحة تحكم الشركة</li>
+            <li data-i18n="feat.co2">إدارة الوظائف</li>
+            <li data-i18n="feat.co3">باني الامتحانات الفنية</li>
+            <li data-i18n="feat.co4">ترتيب المتقدّمين</li>
+            <li data-i18n="feat.co5">تحليلات المتقدّمين</li>
+            <li data-i18n="feat.co6">إدارة المقابلات</li>
+          </ul>
+          <ul class="ft-panel" id="ft-admin">
+            <li data-i18n="feat.ad1">إدارة المستخدمين</li>
+            <li data-i18n="feat.ad2">توثيق الشركات</li>
+            <li data-i18n="feat.ad3">تقارير النظام</li>
+            <li data-i18n="feat.ad4">إدارة التصنيفات</li>
+            <li data-i18n="feat.ad5">مراقبة الذكاء الاصطناعي</li>
+            <li data-i18n="feat.ad6">تحليلات المنصّة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 8 — AI ENGINE ================= -->
+  <section class="slide" id="s8" data-title="محرك الذكاء الاصطناعي" data-title-en="AI Engine">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="ai.tag">07 · الذكاء الاصطناعي</span>
+        <h2 data-i18n="ai.h2">محرك <span class="grad">الذكاء الاصطناعي</span></h2>
+      </div>
+      <p class="lead reveal" data-i18n="ai.lead">الذكاء الاصطناعي هنا مش شات بوت — هو مستشار مهني، ومحلّل مهارات، ومحرّك توصيات.</p>
+
+      <div class="ai-grid">
+        <div class="ai-card reveal"><span class="ai-num">01</span><h4 data-i18n="ai.t1">تحليل الـ CV</h4><p data-i18n="ai.d1">استخراج المهارات، التقنيات، الخبرات، والشهادات.</p></div>
+        <div class="ai-card reveal"><span class="ai-num">02</span><h4 data-i18n="ai.t2">تحليل فجوة المهارات</h4><p data-i18n="ai.d2">مقارنة مهارات الطالب بمتطلبات الوظيفة وحساب نسبة توافق.</p></div>
+        <div class="ai-card reveal"><span class="ai-num">03</span><h4 data-i18n="ai.t3">خارطة طريق تعلّم</h4><p data-i18n="ai.d3">خطة أسبوعية مفصّلة بدل "اتعلّم Backend" بس.</p></div>
+        <div class="ai-card reveal"><span class="ai-num">04</span><h4 data-i18n="ai.t4">توصية بمصادر</h4><p data-i18n="ai.d4">فيديوهات، توثيق رسمي، ومقالات حسب مستوى الطالب.</p></div>
+        <div class="ai-card reveal"><span class="ai-num">05</span><h4 data-i18n="ai.t5">مطابقة الوظائف</h4><p data-i18n="ai.d5">مقارنة مهارات الطالب بمتطلبات الشركة وإرجاع نسبة تطابق.</p></div>
+        <div class="ai-card reveal"><span class="ai-num">06</span><h4 data-i18n="ai.t6">محاكي مقابلات (مستقبلًا)</h4><p data-i18n="ai.d6">محاكاة أسئلة فنية حقيقية للتدريب على المقابلات.</p></div>
+      </div>
+
+      <div class="match-demo reveal">
+        <div class="match-demo-left">
+          <span class="demo-label">Junior Backend Developer</span>
+          <div class="demo-skills">
+            <span class="skill-yes">ASP.NET</span><span class="skill-yes">SQL</span><span class="skill-yes">Git</span>
+            <span class="skill-no">Docker</span><span class="skill-no">JWT</span><span class="skill-no">Unit Testing</span>
+          </div>
+        </div>
+        <div class="match-demo-right">
+          <div class="match-ring" data-pct="78">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg"/></svg>
+            <span class="ring-val">78%</span>
+          </div>
+          <span class="demo-label" data-i18n="ai.matchLabel">نسبة التطابق</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 9 — ASSESSMENT + BADGE ================= -->
+  <section class="slide" id="s9" data-title="التقييم الفني" data-title-en="Technical Assessment">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="assess.tag">08 · التقييم الفني</span>
+        <h2 data-i18n="assess.h2">نظام <span class="grad">التقييم الفني</span></h2>
+      </div>
+
+      <div class="assess-layout">
+        <div class="assess-flow reveal">
+          <div class="af-step"><span class="af-n">1</span><span class="af-text" data-i18n="assess.a1">الشركة تنشئ وظيفة ومهارات مطلوبة</span></div>
+          <div class="af-step"><span class="af-n">2</span><span class="af-text" data-i18n="assess.a2">الطالب يدخل الامتحان الفني</span></div>
+          <div class="af-step"><span class="af-n">3</span><span class="af-text" data-i18n="assess.a3">يكتب الحل داخل محرّر أكواد حقيقي</span></div>
+          <div class="af-step"><span class="af-n">4</span><span class="af-text" data-i18n="assess.a4">النظام يشغّل الكود في Sandbox آمنة</span></div>
+          <div class="af-step"><span class="af-n">5</span><span class="af-text" data-i18n="assess.a5">حساب الدرجة والإرسال للشركة مباشرة</span></div>
+        </div>
+
+        <div class="badge-card reveal">
+          <span class="badge-eyebrow" data-i18n="assess.badgeEyebrow">الفكرة المميّزة</span>
+          <h3>Verified Skills Badge</h3>
+          <p data-i18n="assess.badgeText">بدل ما الطالب يكتب "Docker ⭐⭐⭐⭐⭐" في الـ CV، المنصّة نفسها تمنحه شارة بعد ما ينجح فعليًا في الخارطة والامتحان والمشروع العملي.</p>
+          <div class="badge-list">
+            <span>🏅 Verified ASP.NET Core Developer</span>
+            <span>🏅 Verified SQL Developer</span>
+            <span>🏅 Verified Angular Developer</span>
+            <span>🏅 Verified REST API Developer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-card reveal">
+        <span class="formula-label" data-i18n="assess.formulaLabel">معادلة تقييم المرشّح</span>
+        <div class="formula-row">
+          <span class="f-item">AI Match <em>30%</em></span><span class="f-plus">+</span>
+          <span class="f-item">Technical Exam <em>35%</em></span><span class="f-plus">+</span>
+          <span class="f-item">Portfolio <em>20%</em></span><span class="f-plus">+</span>
+          <span class="f-item">Projects <em>10%</em></span><span class="f-plus">+</span>
+          <span class="f-item">Certificates <em>5%</em></span>
+        </div>
+        <p class="formula-note" data-i18n="assess.formulaNote">النسب قابلة للتعديل من الشركة — القرار النهائي دايمًا بيد صاحب العمل.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 10 — ARCHITECTURE / STACK ================= -->
+  <section class="slide" id="s10" data-title="البنية التقنية" data-title-en="Architecture">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="arch.tag">09 · البنية التقنية</span>
+        <h2 data-i18n="arch.h2">البنية <span class="grad">التقنية</span></h2>
+      </div>
+
+      <div class="arch-layout">
+        <div class="arch-stack reveal">
+          <div class="arch-layer"><span>Angular Web Application</span></div>
+          <div class="arch-conn"></div>
+          <div class="arch-layer"><span>ASP.NET Core REST API</span></div>
+          <div class="arch-conn"></div>
+          <div class="arch-layer arch-split">
+            <span data-i18n="arch.authLayer">Authentication</span><span data-i18n="arch.logicLayer">Business Logic</span><span data-i18n="arch.aiLayer">AI Services</span>
+          </div>
+          <div class="arch-conn"></div>
+          <div class="arch-layer arch-split">
+            <span>SQL Server</span><span data-i18n="arch.storageLayer">File Storage</span><span data-i18n="arch.notifLayer">Notifications</span>
+          </div>
+          <div class="arch-conn"></div>
+          <div class="arch-layer"><span data-i18n="arch.analyticsLayer">Analytics Engine</span></div>
+        </div>
+
+        <div class="stack-cols reveal">
+          <div class="stack-col">
+            <h4 data-i18n="arch.feTitle">Frontend</h4>
+            <p>Angular · TypeScript · HTML5 · CSS3 · Bootstrap</p>
+          </div>
+          <div class="stack-col">
+            <h4 data-i18n="arch.beTitle">Backend</h4>
+            <p>ASP.NET Core · Entity Framework Core · REST API · JWT · AutoMapper · LINQ</p>
+          </div>
+          <div class="stack-col">
+            <h4 data-i18n="arch.dbTitle">Database</h4>
+            <p>SQL Server</p>
+          </div>
+          <div class="stack-col">
+            <h4 data-i18n="arch.aiTitle">AI</h4>
+            <p data-i18n="arch.aiVal">OpenAI API · Azure AI (مستقبلًا)</p>
+          </div>
+          <div class="stack-col">
+            <h4 data-i18n="arch.toolsTitle">الأدوات</h4>
+            <p>Git · GitHub · Postman · Figma · VS Code · Draw.io</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 11 — SECURITY ================= -->
+  <section class="slide" id="s11" data-title="الأمان" data-title-en="Security">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="sec.tag">10 · الأمان</span>
+        <h2 data-i18n="sec.h2">استراتيجية <span class="grad">الأمان</span></h2>
+      </div>
+
+      <div class="security-layout">
+        <div class="sec-workflow reveal">
+          <div class="sw-step"><span class="sw-n">1</span><h5 data-i18n="sec.s1t">جمع المعلومات</h5><p data-i18n="sec.s1d">اكتشاف الـ APIs وتحليل نقاط الهجوم</p></div>
+          <div class="sw-step"><span class="sw-n">2</span><h5 data-i18n="sec.s2t">تقييم الثغرات</h5><p>SQL Injection · XSS · Auth · IDOR</p></div>
+          <div class="sw-step"><span class="sw-n">3</span><h5 data-i18n="sec.s3t">الاستغلال</h5><p data-i18n="sec.s3d">اختبار الثغرات في بيئة معزولة</p></div>
+          <div class="sw-step"><span class="sw-n">4</span><h5 data-i18n="sec.s4t">التقرير</h5><p data-i18n="sec.s4d">تقرير اختراق احترافي بالمخاطر والحلول</p></div>
+          <div class="sw-step"><span class="sw-n">5</span><h5 data-i18n="sec.s5t">التحقق من الإصلاح</h5><p data-i18n="sec.s5d">إعادة الاختبار وإغلاق الثغرة</p></div>
+        </div>
+
+        <div class="sec-tags reveal">
+          <span>JWT Authentication</span><span>Password Hashing</span><span>RBAC</span>
+          <span>Input Validation</span><span>Rate Limiting</span><span>Exam Integrity Score</span>
+          <span>Randomized Questions</span><span>Auto Submit</span><span>OWASP Best Practices</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 12 — UI/UX GALLERY ================= -->
+  <section class="slide gallery-slide" id="s12" data-title="واجهات النظام" data-title-en="UI/UX Screens">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="gal1.tag">11 · واجهات المستخدم</span>
+        <h2 data-i18n="gal1.h2">شاشات <span class="grad">UI / UX</span></h2>
+      </div>
+      <div class="gallery-frame reveal" data-full="assets/ui-screens.png">
+        <img src="3.png" alt="شاشات UI/UX الخاصة بمنصّة FLTH" data-i18n-alt="gal1.imgAlt" loading="lazy">
+        <span class="gallery-zoom-hint" data-i18n="ui.zoomHint">اضغط للتكبير</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 13 — SYSTEM DIAGRAMS GALLERY ================= -->
+  <section class="slide gallery-slide" id="s13" data-title="التصميم التقني" data-title-en="Technical Design">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="gal2.tag">12 · التصميم التقني</span>
+        <h2>ERD · Architecture · <span class="grad">Diagrams</span></h2>
+      </div>
+      <div class="gallery-frame reveal" data-full="assets/diagrams.png">
+        <img src="4.png" alt="مخططات النظام: قاعدة البيانات، البنية، حالات الاستخدام" data-i18n-alt="gal2.imgAlt" loading="lazy">
+        <span class="gallery-zoom-hint" data-i18n="ui.zoomHint">اضغط للتكبير</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 14 — TEAM ================= -->
+  <section class="slide" id="s14" data-title="الفريق" data-title-en="The Team">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="team.tag">13 · الفريق</span>
+        <h2 data-i18n="team.h2">مسؤوليات <span class="grad">الفريق</span></h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <span class="team-icon">💻</span>
+          <h4>Backend Developer</h4>
+          <p data-i18n="team.d1">Authentication · REST APIs · تصميم قاعدة البيانات · تكامل الذكاء الاصطناعي · إدارة الوظائف والتقييمات</p>
+        </div>
+        <div class="team-card reveal">
+          <span class="team-icon">🎨</span>
+          <h4>Frontend Developer</h4>
+          <p data-i18n="team.d2">واجهات الطالب والشركة والأدمن · واجهة الامتحان · تصميم متجاوب · تكامل مع الـ API</p>
+        </div>
+        <div class="team-card reveal">
+          <span class="team-icon">📊</span>
+          <h4>Data Analyst</h4>
+          <p data-i18n="team.d3">تحليلات فجوة المهارات · إحصائيات التوظيف · تقارير الشركات ولوحات الـ KPI</p>
+        </div>
+        <div class="team-card reveal">
+          <span class="team-icon">🛡️</span>
+          <h4>Offensive Security Specialist</h4>
+          <p data-i18n="team.d4">اختبار اختراق الويب والـ API · SQLi · XSS · CSRF · IDOR · تقارير أمنية احترافية</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 15 — ROADMAP + BUSINESS ================= -->
+  <section class="slide" id="s15" data-title="المستقبل" data-title-en="Roadmap">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="road.tag">14 · التطوير المستقبلي</span>
+        <h2 data-i18n="road.h2">خارطة <span class="grad">النمو</span></h2>
+      </div>
+
+      <div class="version-track reveal">
+        <div class="v-item"><span class="v-tag">V2</span><p data-i18n="road.v2">تطبيق موبايل · إشعارات فورية · محاكي مقابلات AI · جدولة مقابلات</p></div>
+        <div class="v-item"><span class="v-tag">V3</span><p data-i18n="road.v3">تكامل GitHub · استيراد LinkedIn · ساحة كود تفاعلية · مراجعة كود بالذكاء الاصطناعي</p></div>
+        <div class="v-item"><span class="v-tag">V4</span><p data-i18n="road.v4">وحدة فريلانسينج · سوق تدريب · بوابة جامعات · برنامج مينتورشيب</p></div>
+      </div>
+
+      <div class="revenue-row reveal">
+        <div class="rev-card"><h5 data-i18n="road.r1t">الشركات</h5><p data-i18n="road.r1d">وظائف مميّزة · تقارير AI متقدّمة · باقات توظيف</p></div>
+        <div class="rev-card"><h5 data-i18n="road.r2t">الجامعات</h5><p data-i18n="road.r2d">لوحة تحليلات الطلاب · تقارير جاهزية الخريجين</p></div>
+        <div class="rev-card"><h5 data-i18n="road.r3t">الطلاب</h5><p data-i18n="road.r3d">تقارير مسار مهني متقدّمة · تدريب مقابلات AI</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 16 — ONE PAGE OVERVIEW ================= -->
+  <section class="slide gallery-slide" id="s16" data-title="نظرة شاملة" data-title-en="Overview">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <span class="tag" data-i18n="gal3.tag">15 · نظرة شاملة</span>
+        <h2 data-i18n="gal3.h2">كل المشروع في <span class="grad">صفحة واحدة</span></h2>
+      </div>
+      <div class="gallery-frame reveal" data-full="assets/overview.png">
+        <img src="2.png" alt="نظرة شاملة على مشروع FLTH" data-i18n-alt="gal3.imgAlt" loading="lazy">
+        <span class="gallery-zoom-hint" data-i18n="ui.zoomHint">اضغط للتكبير</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 17 — CONCLUSION ================= -->
+  <section class="slide cover conclusion" id="s17" data-title="الختام" data-title-en="Conclusion">
+    <div class="cover-grid" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <p class="conclusion-kicker reveal" data-i18n="end.kicker">أكثر من مجرد موقع وظائف</p>
+      <h2 class="conclusion-title reveal">
+        Learning <span class="arrow-sep">→</span> Skill Development <span class="arrow-sep">→</span> Assessment <span class="arrow-sep">→</span> Portfolio <span class="arrow-sep">→</span> Hiring
+      </h2>
+      <p class="conclusion-line reveal" data-i18n="end.line">بدل ما نسأل "إيه المكتوب في الـ CV؟" — FLTH بتسأل "إنت قادر تبني وتحل إيه؟"</p>
+      <div class="thank-you reveal">
+        <span class="ty-big" data-i18n="end.thanks">Thank You</span>
+       <span class="conclusion-title reveal">
+  Designed by
+  <a href="https://www.linkedin.com/in/haithem-mohamed-8b7143243/" target="_blank" rel="noopener noreferrer">
+    Haitham Mohamed
+  </a>
+</span>
+        <span ></span>
+    
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" data-i18n-aria="ui.lightboxCloseAria" aria-label="إغلاق">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
